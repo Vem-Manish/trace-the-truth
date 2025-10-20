@@ -1,12 +1,8 @@
 ---
 title: Trace The Truth
-emoji: 🔥
-colorFrom: pink
-colorTo: gray
+emoji: ✍️
+colorFrom: green
+colorTo: blue
 sdk: docker
-pinned: false
-license: mit
-short_description: Verify if a signature is genuine or forged
+app_port: 8000
 ---
-
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference

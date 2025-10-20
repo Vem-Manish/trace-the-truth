@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trace The Truth - Signature Verification AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .file-input-container {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .file-input-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .preview-img {
+            object-fit: contain;
+            width: 100%;
+            height: 48px;
+            background-color: white;
+            border-radius: 0.375rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+        }
+        #result-progress {
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-border {
+             border-color: #0d9488; /* teal-600 */
+             box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.3);
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 0.5rem;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #14b8a6 100%); /* slate-900 to teal-500 */
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+             <div class="flex items-center space-x-2">
+                <svg class="h-8 w-8 text-teal-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+                <h1 class="text-xl font-bold text-gray-800">Trace The Truth</h1>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#hero" class="text-gray-600 hover:text-teal-600 transition">Home</a>
+                <a href="#how-it-works" class="text-gray-600 hover:text-teal-600 transition">How It Works</a>
+                <a href="#verifier" class="bg-teal-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-teal-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Verify Now
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 text-center hero-gradient text-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight">AI-Powered Signature Verification</h1>
+            <p class="text-lg md:text-xl text-teal-200 max-w-3xl mx-auto mb-8">
+                Instantly determine the authenticity of any signature with state-of-the-art deep learning. Secure, fast, and incredibly accurate.
+            </p>
+            <a href="#verifier" class="bg-white text-teal-600 font-bold py-4 px-10 rounded-xl hover:bg-slate-100 transition-all duration-300 transform hover:scale-105 shadow-2xl text-lg">
+                Get Started
+            </a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Simple, Fast, and Secure</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto mb-16">Verify a signature in three easy steps.</p>
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-teal-100 text-teal-600 rounded-full h-20 w-20 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">1. Upload Genuine Files</h3>
+                    <p class="text-gray-500">Provide at least five known genuine signatures to establish a baseline for comparison.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-teal-100 text-teal-600 rounded-full h-20 w-20 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">2. Upload Test File</h3>
+                    <p class="text-gray-500">Upload the single signature you need to verify. Our AI will analyze it in seconds.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-teal-100 text-teal-600 rounded-full h-20 w-20 flex items-center justify-center mb-4">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 6a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">3. Get Instant Verdict</h3>
+                    <p class="text-gray-500">Receive a clear "Genuine" or "Forged" verdict based on a comprehensive AI analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Tool Section -->
+    <section id="verifier" class="py-20 bg-slate-100">
+        <div class="container mx-auto px-6">
+            <main class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl mx-auto transform transition-all duration-500 overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    <!-- Left Side: Uploads and Controls -->
+                    <div class="p-8 md:p-12">
+                        <header class="mb-8">
+                             <h2 class="text-3xl font-extrabold text-gray-800">Verification Tool</h2>
+                            <p class="text-gray-500 mt-2">Upload your files below to begin the analysis.</p>
+                        </header>
+
+                        <div class="space-y-6">
+                            <!-- Genuine Signatures Upload -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-700 mb-2">1. Upload Genuine Signatures</h3>
+                                <div id="genuine-dropzone" class="file-input-container bg-slate-50 border-2 border-dashed border-gray-300 rounded-xl p-4 text-center">
+                                    <input type="file" id="genuine-files" class="file-input" multiple accept="image/*">
+                                     <div class="flex justify-center items-center min-h-[4rem]">
+                                        <p id="genuine-text" class="text-sm text-gray-500">
+                                            <span class="font-semibold text-teal-600">Click to upload</span> or drag and drop 5 or more images.
+                                        </p>
+                                        <div id="genuine-preview" class="hidden preview-grid w-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Test Signature Upload -->
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-700 mb-2">2. Upload Test Signature</h3>
+                                <div id="test-dropzone" class="file-input-container bg-slate-50 border-2 border-dashed border-gray-300 rounded-xl p-4 text-center">
+                                    <input type="file" id="test-file" class="file-input" accept="image/*">
+                                     <div class="flex justify-center items-center h-16">
+                                        <p id="test-text" class="text-sm text-gray-500">
+                                            <span class="font-semibold text-teal-600">Click to upload</span> or drop a single image.
+                                        </p>
+                                        <div id="test-preview" class="hidden w-full max-w-[100px] mx-auto"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="verify-button" class="w-full bg-teal-600 text-white font-bold py-4 px-4 rounded-xl hover:bg-teal-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-teal-300">
+                                <span class="flex items-center justify-center space-x-2">
+                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                      <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span>Verify Authenticity</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Results -->
+                    <div id="result-container" class="bg-gradient-to-br from-slate-800 to-slate-900 p-8 md:p-12 flex flex-col justify-center h-full">
+                        <div id="initial-state" class="text-center text-gray-400 transition-opacity duration-500 w-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-20 w-20 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            <p class="mt-4 text-lg font-medium">Your Results Await</p>
+                            <p class="text-sm text-gray-500">Upload signatures to begin verification.</p>
+                        </div>
+
+                        <div id="loading-state" class="hidden text-center text-gray-400 transition-opacity duration-500">
+                            <svg class="animate-spin h-12 w-12 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <p class="mt-4 font-medium text-white">Analyzing Signatures...</p>
+                        </div>
+
+                        <div id="result-display" class="hidden text-center w-full transition-opacity duration-500">
+                            <div id="result-verdict-icon" class="mx-auto mb-4"></div>
+                            <p class="text-gray-400 text-sm font-semibold tracking-wider">FINAL VERDICT</p>
+                            <div id="result-verdict" class="text-4xl font-extrabold mb-4"></div>
+
+                            <div class="w-full bg-slate-700 rounded-full h-2.5 mb-2">
+                              <div id="result-progress" class="h-2.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mb-4">
+                                <p class="text-gray-400 text-sm">Average Similarity</p>
+                                <p id="result-score" class="text-white font-bold text-lg">0.00%</p>
+                            </div>
+
+                             <!-- NEW: Best Match Score -->
+                            <div class="flex justify-between items-center text-sm mb-6 p-3 bg-slate-700/50 rounded-lg">
+                                <p class="text-slate-300">Highest Single Match</p>
+                                <p id="best-match-score" class="text-white font-bold">0.00%</p>
+                            </div>
+
+                            <!-- NEW: Detailed Breakdown -->
+                            <details id="details-container" class="w-full">
+                                <summary class="cursor-pointer text-slate-400 hover:text-white transition text-sm font-medium">
+                                    Show Detailed Breakdown
+                                </summary>
+                                <div id="result-details" class="mt-4 space-y-2 text-left">
+                                    <!-- Individual scores will be injected here -->
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-400">&copy; 2024 Trace The Truth. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Error Message Toast -->
+    <div id="error-toast" class="hidden fixed bottom-5 right-5 bg-red-600 text-white py-3 px-6 rounded-lg shadow-2xl transition-all transform translate-y-20 flex items-center space-x-3">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p id="error-message"></p>
+    </div>
+
+<script>
+    const genuineFilesInput = document.getElementById('genuine-files');
+    const testFileInput = document.getElementById('test-file');
+    const genuinePreview = document.getElementById('genuine-preview');
+    const testPreview = document.getElementById('test-preview');
+    const genuineText = document.getElementById('genuine-text');
+    const testText = document.getElementById('test-text');
+    const verifyButton = document.getElementById('verify-button');
+    const genuineDropzone = document.getElementById('genuine-dropzone');
+    const testDropzone = document.getElementById('test-dropzone');
+
+    const initialState = document.getElementById('initial-state');
+    const loadingState = document.getElementById('loading-state');
+    const resultDisplay = document.getElementById('result-display');
+    const resultScore = document.getElementById('result-score');
+    const resultVerdict = document.getElementById('result-verdict');
+    const resultVerdictIcon = document.getElementById('result-verdict-icon');
+    const resultProgress = document.getElementById('result-progress');
+    // NEW: Get new elements
+    const bestMatchScore = document.getElementById('best-match-score');
+    const resultDetails = document.getElementById('result-details');
+    const detailsContainer = document.getElementById('details-container');
+
+    const errorToast = document.getElementById('error-toast');
+    const errorMessage = document.getElementById('error-message');
+
+    let genuineFiles = [];
+    let testFile = null;
+
+    const genuineIcon = `<svg class="h-12 w-12 mx-auto text-teal-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+    const forgedIcon = `<svg class="h-12 w-12 mx-auto text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>`;
+
+    function updateButtonState() {
+        verifyButton.disabled = !(genuineFiles.length >= 5 && testFile);
+    }
+
+    function handleFiles(files, previewElement, textElement, isMultiple) {
+        if (isMultiple) {
+            genuineFiles = Array.from(files);
+            const isComplete = genuineFiles.length >= 5;
+            genuineDropzone.classList.toggle('glow-border', isComplete);
+            genuineText.classList.toggle('hidden', genuineFiles.length > 0);
+            previewElement.classList.toggle('hidden', genuineFiles.length === 0);
+        } else {
+            testFile = files[0];
+            testDropzone.classList.toggle('glow-border', !!testFile);
+            textElement.classList.toggle('hidden', !!testFile);
+            previewElement.classList.toggle('hidden', !testFile);
+        }
+
+        previewElement.innerHTML = '';
+        const fileList = isMultiple ? genuineFiles : [testFile];
+        fileList.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'preview-img';
+                previewElement.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+        updateButtonState();
+    }
+
+    genuineFilesInput.addEventListener('change', (e) => handleFiles(e.target.files, genuinePreview, genuineText, true));
+    testFileInput.addEventListener('change', (e) => handleFiles(e.target.files, testPreview, testText, false));
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eName => document.body.addEventListener(eName, e => { e.preventDefault(); e.stopPropagation(); }));
+    ['dragenter', 'dragover'].forEach(eName => {
+        genuineDropzone.addEventListener(eName, () => genuineDropzone.classList.add('bg-teal-50', 'border-teal-400'));
+        testDropzone.addEventListener(eName, () => testDropzone.classList.add('bg-teal-50', 'border-teal-400'));
+    });
+    ['dragleave', 'drop'].forEach(eName => {
+        genuineDropzone.addEventListener(eName, () => genuineDropzone.classList.remove('bg-teal-50', 'border-teal-400'));
+        testDropzone.addEventListener(eName, () => testDropzone.classList.remove('bg-teal-50', 'border-teal-400'));
+    });
+
+    genuineDropzone.addEventListener('drop', e => handleFiles(e.dataTransfer.files, genuinePreview, genuineText, true));
+    testDropzone.addEventListener('drop', e => handleFiles(e.dataTransfer.files, testPreview, testText, false));
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorToast.classList.remove('hidden', 'translate-y-20');
+        setTimeout(() => {
+            errorToast.classList.add('translate-y-20');
+            setTimeout(() => errorToast.classList.add('hidden'), 300);
+        }, 3000);
+    }
+
+    async function verifySignature() {
+        if (genuineFiles.length < 5 || !testFile) {
+            showError("Please upload at least 5 genuine signatures and 1 test signature.");
+            return;
+        }
+
+        initialState.style.opacity = '0';
+        detailsContainer.removeAttribute('open'); // Close details on new verification
+        setTimeout(() => {
+            initialState.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            loadingState.style.opacity = '1';
+        }, 300);
+
+        const formData = new FormData();
+        genuineFiles.forEach(file => formData.append('genuine_files', file));
+        formData.append('test_file', testFile);
+
+        try {
+            const response = await fetch('/verify/', { method: 'POST', body: formData });
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.detail || `Server error: ${response.status}`);
+            }
+            const data = await response.json();
+            displayResults(data); // Pass the whole data object
+        } catch (error) {
+            showError(error.message);
+            displayInitialState();
+        }
+    }
+
+    function displayResults(data) {
+        const { final_score, best_match_score, verdict, individual_scores } = data;
+
+        loadingState.style.opacity = '0';
+        setTimeout(() => {
+            loadingState.classList.add('hidden');
+            resultDisplay.classList.remove('hidden');
+            resultDisplay.style.opacity = '1';
+
+            // Animate score number
+            let start = 0;
+            const end = Math.round(final_score);
+            if (end === 0) {
+                 resultScore.textContent = `0.00%`;
+            } else {
+                const duration = 1000;
+                const stepTime = Math.abs(Math.floor(duration / end));
+                const timer = setInterval(() => {
+                    start += 1;
+                    resultScore.textContent = `${start}%`;
+                    if (start >= end) {
+                        clearInterval(timer);
+                        resultScore.textContent = `${final_score.toFixed(2)}%`;
+                    }
+                }, stepTime);
+            }
+
+            resultProgress.style.width = `${final_score}%`;
+            resultVerdict.textContent = verdict;
+            bestMatchScore.textContent = `${best_match_score.toFixed(2)}%`;
+
+            if (verdict === 'Genuine') {
+                resultVerdict.className = 'text-4xl font-extrabold mb-4 text-teal-400';
+                resultProgress.classList.remove('bg-red-500');
+                resultProgress.classList.add('bg-teal-400');
+                resultVerdictIcon.innerHTML = genuineIcon;
+            } else {
+                resultVerdict.className = 'text-4xl font-extrabold mb-4 text-red-500';
+                resultProgress.classList.remove('bg-teal-400');
+                resultProgress.classList.add('bg-red-500');
+                resultVerdictIcon.innerHTML = forgedIcon;
+            }
+
+            // Populate detailed breakdown
+            resultDetails.innerHTML = '';
+            individual_scores.forEach((score, index) => {
+                const scoreElement = document.createElement('div');
+                const scoreColor = score >= 90 ? 'text-teal-400' : 'text-white';
+                scoreElement.className = 'flex justify-between items-center text-sm py-2 border-b border-slate-700/50';
+                scoreElement.innerHTML = `
+                    <span class="text-slate-400">vs. Genuine Signature ${index + 1}</span>
+                    <span class="font-bold ${scoreColor}">${score.toFixed(2)}%</span>
+                `;
+                resultDetails.appendChild(scoreElement);
+            });
+
+        }, 300);
+    }
+
+    function displayInitialState() {
+        loadingState.style.opacity = '0';
+        resultDisplay.style.opacity = '0';
+        setTimeout(() => {
+            loadingState.classList.add('hidden');
+            resultDisplay.classList.add('hidden');
+            initialState.classList.remove('hidden');
+            initialState.style.opacity = '1';
+        }, 300);
+    }
+
+    verifyButton.addEventListener('click', verifySignature);
+    updateButtonState();
+
+</script>
+</body>
+</html>
