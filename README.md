@@ -2,7 +2,7 @@
 
 **Trace The Truth** is a deep learning web application that verifies the authenticity of handwritten signatures. Using an ensemble of two **Siamese Neural Networks** (ResNet-34 and EfficientNet-B0), it compares a questioned signature against a baseline of 5 or more genuine reference signatures and delivers an instant **Genuine** or **Forged** verdict with a detailed similarity breakdown.
 
-🔗 **Live Demo:** [Hugging Face Spaces](https://huggingface.co/spaces/manishvem/trace-the-truth)
+🔗 **Live Demo:** [Hugging Face Spaces](https://manishvem-trace-the-truth.hf.space/)
 
 ---
 
